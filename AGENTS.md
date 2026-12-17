@@ -17,7 +17,7 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/age
 Turborepo + bun workspaces. The Next.js app is the only package, at `apps/web`. Task definitions live in each package; the root only delegates.
 
 - `bun run dev` / `bun run build` / `bun run start` / `bun run typecheck` → `turbo run <task>`
-- `bun run lint` / `bun run lint:fix` → `oxlint`, run from the root because the config is repo-wide
+- `bun run lint` / `bun run lint:fix` → `bun lint` (oxlint), run from the root because the config is repo-wide
 
 ## Quality gate
 

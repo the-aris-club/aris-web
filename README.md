@@ -6,7 +6,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v
 
 This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo.
 
-No deployment is configured yet. CI verifies (lint, typecheck, build) but does not deploy.
+No deployment is configured yet. CI verifies (format, lint, typecheck, test, build) but does not deploy. When deployed, Vercel runs the app on the Bun runtime (`bunVersion` in `vercel.json`).
 
 [Continue working on v0 →](https://v0.app/chat/projects/prj_N2NcCuUUiZzyxPYcmnz5bSoR6Cw8)
 
@@ -30,7 +30,7 @@ You can start editing the page by modifying `apps/web/app/page.tsx`. The page au
 | `bun run dev`     | Dev server on http://localhost:8300                   |
 | `bun run build`   | Production build (`turbo run build`)                  |
 | `bun run typecheck` | `bun check` via turbo                              |
-| `bun run lint`    | `oxlint` — every rule, no suppressions                |
+| `bun run lint`    | `bun lint` (oxlint) — every rule, no suppressions     |
 | `bun run lint:fix` | Applies every safe autofix                           |
 | `bun run format`  | `bun fmt` — native oxfmt                              |
 

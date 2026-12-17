@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 8300",
-    "build": "next build",
-    "start": "next start --experimental-new-server -p 8300",
+    "dev": "bun --bun next dev -p 8300",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start --experimental-new-server -p 8300",
     "typecheck": "bun check",
     "test": "bun test --check"
   },
