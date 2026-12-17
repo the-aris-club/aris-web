@@ -7,12 +7,12 @@
 // they had: the nav listed Automation before Your work while the page rendered
 // Your work before Automation, and CONTEXT.md:47 fixed a third order.
 //
-// Run with `node --test`. Node strips the types; there is no test dependency and
+// Run with `bun test`. Bun strips the types; there is no test dependency and
 // no test script until a second file exists to justify one.
 
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
 
 import {
   BOT_FORBIDDEN_ACTIONS,

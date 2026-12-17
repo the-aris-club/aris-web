@@ -13,7 +13,7 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "types": ["node"],
+    "types": ["node", "bun"],
     "plugins": [
       {
         "name": "next"
@@ -22,11 +22,11 @@
     "paths": {
       "@/*": ["./*"]
     },
-    // Node's test runner resolves TypeScript imports with an explicit extension,
-    // and it does not read the "paths" alias above. tsc rejects a '.ts' import
-    // without this, so the test file and the compiler can both be right. Safe
-    // here only because noEmit is set; it does not permit emitting '.ts' imports.
-    // See docs/adr/0003-node-test-runner-without-ci-until-a-second-file.md
+    // The test files import TypeScript modules with an explicit extension and
+    // tsc rejects a '.ts' import without this, so the tests and the compiler can
+    // both be right. Safe here only because noEmit is set; it does not permit
+    // emitting '.ts' imports.
+    // See docs/adr/0004-bun-native-toolchain.md
     "allowImportingTsExtensions": true
   },
   "include": [

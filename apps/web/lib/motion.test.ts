@@ -4,13 +4,13 @@
 // components/stacking-agent-cards.tsx, so the only way to check it was to scroll
 // the page and watch. It is now pure, and this is its first test.
 //
-// Run with `node --test`. The rest of the module needs a DOM and is exercised
+// Run with `bun test`. The rest of the module needs a DOM and is exercised
 // through the page; see docs/adr/0003-node-test-runner-without-ci-until-a-second-file.md
 // for why there is still no test script or CI step.
 
+import { test } from 'bun:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
 
 import { EASE, stackDepths } from './motion.ts'
 

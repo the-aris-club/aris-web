@@ -12,11 +12,11 @@ No deployment is configured yet. CI verifies (lint, typecheck, build) but does n
 
 ## Getting Started
 
-This is a pnpm monorepo. Install dependencies, then run the development server:
+This is a Bun monorepo. Install dependencies, then run the development server:
 
 ```bash
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 Open [http://localhost:8300](http://localhost:8300) with your browser to see the result.
@@ -25,16 +25,16 @@ You can start editing the page by modifying `apps/web/app/page.tsx`. The page au
 
 ## Commands
 
-| Command          | What it does                                            |
-| ---------------- | ------------------------------------------------------- |
-| `pnpm dev`       | Dev server on http://localhost:8300                     |
-| `pnpm build`     | Production build (`turbo run build`)                    |
-| `pnpm typecheck` | `tsc --noEmit` via turbo                                |
-| `pnpm lint`      | ultracite — oxlint + oxfmt, every rule, no suppressions |
-| `pnpm lint:fix`  | Applies every safe autofix, then formats                |
-| `pnpm format`    | oxfmt only                                              |
+| Command           | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| `bun run dev`     | Dev server on http://localhost:8300                   |
+| `bun run build`   | Production build (`turbo run build`)                  |
+| `bun run typecheck` | `bun check` via turbo                              |
+| `bun run lint`    | `bun lint` — oxlint, every rule, no suppressions      |
+| `bun run lint:fix` | Applies every safe autofix                           |
+| `bun run format`  | `bun fmt` — native oxfmt                              |
 
-CI runs lint, typecheck and build on every PR. A pre-commit hook formats staged files with oxfmt.
+CI runs format, lint, typecheck, test and build on every PR. A pre-commit hook lints staged files, then formats them with `bun fmt --staged`.
 
 The lint gate is strict by choice — see [ADR-0001](docs/adr/0001-full-ultracite-strict-despite-shadcn-fork.md). In short: `shadcn add` output will not pass as generated, and the fix is to correct the component, never to suppress the rule.
 

@@ -14,10 +14,10 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/age
 
 ## Monorepo
 
-Turborepo + pnpm workspaces. The Next.js app is the only package, at `apps/web`. Task definitions live in each package; the root only delegates.
+Turborepo + bun workspaces. The Next.js app is the only package, at `apps/web`. Task definitions live in each package; the root only delegates.
 
-- `pnpm dev` / `pnpm build` / `pnpm start` / `pnpm typecheck` → `turbo run <task>`
-- `pnpm lint` / `pnpm lint:fix` → `ultracite`, run from the root because the config is repo-wide
+- `bun run dev` / `bun run build` / `bun run start` / `bun run typecheck` → `turbo run <task>`
+- `bun run lint` / `bun run lint:fix` → `bun lint` (oxlint), run from the root because the config is repo-wide
 
 ## Quality gate
 
@@ -25,4 +25,4 @@ oxlint + oxfmt + ultracite, satisfying **every** rule. No per-file exceptions, n
 
 `shadcn add` output will not pass as generated. Fix the new component; do not suppress it.
 
-`next build` runs the TypeScript compiler — `typescript.ignoreBuildErrors` is deliberately not set. CI runs lint, typecheck and build on every PR.
+`next build` runs the TypeScript compiler — `typescript.ignoreBuildErrors` is deliberately not set. CI runs format, lint, typecheck, test and build on every PR.
