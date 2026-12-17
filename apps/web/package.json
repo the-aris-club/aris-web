@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -p 8300",
     "build": "next build",
-    "start": "next start -p 8300",
+    "start": "next start --experimental-new-server -p 8300",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"lib/*.test.ts\""
   },
@@ -24,6 +24,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "eslint-config-next": "^16.5.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
