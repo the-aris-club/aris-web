@@ -3,28 +3,34 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "start": "turbo run start",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "lint": "ultracite check --max-warnings=0",
-    "lint:fix": "ultracite fix",
-    "format": "oxfmt --write .",
-    "format:check": "oxfmt --check .",
+    "lint": "oxlint --config oxlint.config.ts --max-warnings=0",
+    "lint:fix": "oxlint --config oxlint.config.ts --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "prepare": "husky"
   },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
-    "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "turbo": "^2.11.13",
     "ultracite": "7.12.0"
   },
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ],
   "engines": {
     "node": "24.x"
   },
-  "packageManager": "pnpm@12.1.0"
+  "packageManager": "bun@1.4.5"
 }

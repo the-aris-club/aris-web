@@ -28,7 +28,7 @@ The module revision matches the Next.js v16.5.0 tag (`62f94d4a9a8fc30e79a6295413
 After building the app, run from its directory:
 
 ```sh
-pnpm run start
+bun run start
 ```
 
 No Go compiler is needed when running the resulting executables. Ordinary standalone output also supports compiled Go routes, but `node .next/standalone/server.js` does not opt into Switchyard merely because `start` contains `--experimental-new-server`. Production deployments must include a matching Switchyard binary and set `__NEXT_EXPERIMENTAL_SWITCHYARD_BINARY`; verify the deployment separately before rollout.
