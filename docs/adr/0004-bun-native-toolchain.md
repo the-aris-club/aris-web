@@ -13,7 +13,7 @@ pnpm and the Node-based scripts are replaced by Bun's native tooling. Bun instal
 
 - **`bun.lock` is committed**; `pnpm-lock.yaml` and `pnpm-workspace.yaml` are deleted. Workspaces live in `package.json#workspaces`, and native postinstall scripts (sharp, unrs-resolver) are allowed through `trustedDependencies`.
 - **Formatting is `bun fmt`**, configured by the root `.oxfmtrc.json` (serialized from the old `oxfmt.config.ts` plus the Ultracite preset). The `oxfmt` package is gone and `bun fmt --doctor` reports every file formatted natively.
-- **Linting is `bun lint`** reading the root `oxlint.config.ts` (Ultracite). Bun has no jsdoc rules, so the script passes `--allow-unsupported`; those rules do not run and do not fail the gate.
+- **Linting is `oxlint`** reading the root `oxlint.config.ts` (Ultracite). Stable Bun (1.4.5) has no built-in `bun lint` - only canary builds do - and a script named `lint` that calls `bun lint` re-runs itself until it fails, so the script calls the installed oxlint directly. Move it to `bun lint --no-script` when stable Bun ships that command.
 - **`tsc --noEmit` becomes `bun check`** and **`node --test` becomes `bun test --check`**, with the tests importing `bun:test`. `@types/bun` is a dev dependency and `"types"` in `tsconfig.json` lists it next to `node`.
 - **CI installs Bun with `oven-sh/setup-bun`** (version read from `packageManager`), keeps `actions/setup-node` for the Next.js build runtime, and runs the format gate before lint.
 - This supersedes ADR-0003's runner choice. The rest of that ADR's reasoning about when to add a DOM test framework still stands.

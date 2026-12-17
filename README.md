@@ -30,7 +30,7 @@ You can start editing the page by modifying `apps/web/app/page.tsx`. The page au
 | `bun run dev`     | Dev server on http://localhost:8300                   |
 | `bun run build`   | Production build (`turbo run build`)                  |
 | `bun run typecheck` | `bun check` via turbo                              |
-| `bun run lint`    | `bun lint` — oxlint, every rule, no suppressions      |
+| `bun run lint`    | `oxlint` — every rule, no suppressions                |
 | `bun run lint:fix` | Applies every safe autofix                           |
 | `bun run format`  | `bun fmt` — native oxfmt                              |
 
