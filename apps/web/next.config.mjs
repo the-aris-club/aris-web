@@ -4,23 +4,18 @@ import createMDX from '@next/mdx'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Stable in Next 16 (promoted from experimental); opt-in while Next gathers
-  // build performance data. The Rust implementation below (experimental.
-  // turbopackRustReactCompiler) runs natively in Turbopack, so no
-  // babel-plugin-react-compiler install is needed.
-  reactCompiler: true,
   experimental: {
-    goRoutes: true,
-    // TypeScript 7 ships no compiler API (lib/typescript.js is gone), so Next's
-    // default API-based integration aborts the build. The CLI path shells out to
-    // tsc instead and is supported.
-    useTypeScriptCli: true,
     agentFeedback: true,
     agentUpgrade: 'security',
+    goRoutes: true,
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
     turbopackPluginRuntimeStrategy: 'childProcesses',
     turbopackRustReactCompiler: true,
+    // TypeScript 7 ships no compiler API (lib/typescript.js is gone), so Next's
+    // default API-based integration aborts the build. The CLI path shells out to
+    // tsc instead and is supported.
+    useTypeScriptCli: true,
   },
   images: {
     unoptimized: true,
@@ -28,6 +23,11 @@ const nextConfig = {
   // The App Router only treats files whose extension is listed here as route
   // candidates, so the Community Terms page needs mdx added explicitly.
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
+  // Stable in Next 16 (promoted from experimental); opt-in while Next gathers
+  // build performance data. The Rust implementation below (experimental.
+  // turbopackRustReactCompiler) runs natively in Turbopack, so no
+  // babel-plugin-react-compiler install is needed.
+  reactCompiler: true,
   turbopack: {
     // App lives in apps/web, so the repo root (workspace root) is two levels up.
     root: path.resolve(import.meta.dirname, '../..'),
