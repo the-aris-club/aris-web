@@ -33,15 +33,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      # No `bun-version:` on purpose: setup-bun reads the `packageManager` field,
-      # so package.json stays the single source of truth.
+      # packageManager in package.json is the version source, but `bun lint` only
+      # exists in canary builds today; drop the override when stable Bun ships it.
       - uses: oven-sh/setup-bun@v2.2.0
-
-      # Next.js still runs on Node at build time (and on Vercel), pinned to the
-      # same major as `engines.node`.
-      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 24
+          bun-version: canary
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
