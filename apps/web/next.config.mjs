@@ -4,11 +4,23 @@ import createMDX from '@next/mdx'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Stable in Next 16 (promoted from experimental); opt-in while Next gathers
+  // build performance data. The Rust implementation below (experimental.
+  // turbopackRustReactCompiler) runs natively in Turbopack, so no
+  // babel-plugin-react-compiler install is needed.
+  reactCompiler: true,
   experimental: {
+    goRoutes: true,
     // TypeScript 7 ships no compiler API (lib/typescript.js is gone), so Next's
     // default API-based integration aborts the build. The CLI path shells out to
     // tsc instead and is supported.
     useTypeScriptCli: true,
+    agentFeedback: true,
+    agentUpgrade: 'security',
+    turbopackGc: true,
+    turbopackLazyDynamicImports: true,
+    turbopackPluginRuntimeStrategy: 'childProcesses',
+    turbopackRustReactCompiler: true,
   },
   images: {
     unoptimized: true,
