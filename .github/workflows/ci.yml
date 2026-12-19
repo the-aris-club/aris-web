@@ -33,11 +33,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      # packageManager in package.json is the version source, but `bun lint` only
-      # exists in canary builds today; drop the override when stable Bun ships it.
+      # Bun 1.5 provides `bun lint`; packageManager in package.json is the version source.
       - uses: oven-sh/setup-bun@v2.2.0
         with:
-          bun-version: canary
+          bun-version: 1.5.0
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
