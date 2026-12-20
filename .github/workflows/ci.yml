@@ -8,7 +8,9 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A superseded run is only cancelled for PRs. Pushes to main keep their run so
+  # a merge commit is never left unverified by a later push.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -32,11 +34,16 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # --affected diffs the branch against its base, which needs the real
+          # history rather than the default single-commit checkout.
+          fetch-depth: 0
+          filter: blob:none
 
-      # Bun 1.5 provides `bun lint`; packageManager in package.json is the version source.
+      # packageManager in package.json is the version source.
       - uses: oven-sh/setup-bun@v2.2.0
         with:
-          bun-version: 1.5.0
+          bun-version-file: package.json
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -49,11 +56,8 @@ jobs:
       - name: Lint
         run: bun run lint
 
-      - name: Typecheck
-        run: bun run typecheck
-
-      - name: Test
-        run: bun run test
-
-      - name: Build
-        run: bun run build
+      # One turbo invocation for every cached task: --affected skips packages the
+      # branch did not touch, --continue reports every failure instead of
+      # stopping at the first one.
+      - name: Typecheck, test and build
+        run: bun run check --affected --continue=dependencies-successful
