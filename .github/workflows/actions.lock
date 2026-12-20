@@ -6,6 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/codeql.yml': []
     '.github/workflows/pr-hygiene.yml': []
     '.github/workflows/secret-scan.yml': []
 dependencies:
