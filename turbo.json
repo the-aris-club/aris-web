@@ -1,10 +1,20 @@
 {
-  "$schema": "https://turborepo.com/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "remoteCache": { "enabled": true },
+  "globalEnv": ["NODE_ENV"],
+  "futureFlags": {
+    "errorsOnlyShowHash": true,
+    "githubActionsRemoteBaseRefFallback": true
+  },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**",
+        "tsconfig.tsbuildinfo"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^build"],
