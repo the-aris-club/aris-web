@@ -12,6 +12,7 @@
     "start": "turbo run start",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "check": "turbo run typecheck test build",
     "lint": "bun lint --no-script --max-warnings=0 --allow-unsupported",
     "lint:fix": "bun lint --no-script --fix --allow-unsupported",
     "format": "bun fmt",
@@ -20,17 +21,17 @@
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "oxlint": "1.96.0",
-    "turbo": "^2.11.13",
-    "ultracite": "7.12.0"
+    "lint-staged": "^17.7.0",
+    "oxlint": "1.98.0",
+    "turbo": "^2.11.17",
+    "ultracite": "8.4.0"
   },
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"
   ],
   "engines": {
-    "bun": ">=1.4.5",
+    "bun": ">=1.5.0",
     "node": "24.x"
   },
   "packageManager": "bun@1.5.0"
