@@ -33,6 +33,7 @@ You can start editing the page by modifying `apps/web/app/page.tsx`. The page au
 | `bun run lint`    | `bun lint` (oxlint) — every rule, no suppressions     |
 | `bun run lint:fix` | Applies every safe autofix                           |
 | `bun run format`  | `bun fmt` — native oxfmt                              |
+| `bun run check`   | Typecheck, test and build via turbo (CI uses `--affected`) |
 
 CI runs format, lint, typecheck, test and build on every PR. A pre-commit hook lints staged files, then formats them with `bun fmt --staged`.
 
