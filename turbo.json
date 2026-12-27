@@ -3,7 +3,7 @@
   "remoteCache": { "enabled": true },
   "globalEnv": ["NODE_ENV"],
   "futureFlags": {
-    "errorsOnlyShowHash": true,
+    "errorsOnlyShowHash": true
   },
   "tasks": {
     "build": {
