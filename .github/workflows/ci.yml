@@ -6,14 +6,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
+
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   # A superseded run is only cancelled for PRs. Pushes to main keep their run so
   # a merge commit is never left unverified by a later push.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-permissions:
-  contents: read
 
 env:
   # Remote-cache identity is a write credential for the whole team cache, and the

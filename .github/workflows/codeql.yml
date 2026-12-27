@@ -19,6 +19,7 @@ concurrency:
   group: codeql-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+
 jobs:
   analyze:
     uses: The-Resonance-Team/.github/.github/workflows/security-codeql.yml@v1
