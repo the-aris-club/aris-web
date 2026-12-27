@@ -3,8 +3,7 @@
   "remoteCache": { "enabled": true },
   "globalEnv": ["NODE_ENV"],
   "futureFlags": {
-    "errorsOnlyShowHash": true,
-    "githubActionsRemoteBaseRefFallback": true
+    "errorsOnlyShowHash": true
   },
   "tasks": {
     "build": {
